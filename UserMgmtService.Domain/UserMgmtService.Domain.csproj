@@ -7,14 +7,14 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="CQRS/" />
-    <Folder Include="CQRS/Commands/" />
     <Folder Include="CQRS/Queries/" />
     <Folder Include="Helpers/" />
     <Folder Include="Mappers/" />
     <Folder Include="Models/" />
-    <Folder Include="Services/" />
-    <Folder Include="Validators/" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../UserMgmtService.Repository/UserMgmtService.Repository.csproj" />
   </ItemGroup>
 
 </Project>

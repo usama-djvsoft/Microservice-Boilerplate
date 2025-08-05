@@ -1,3 +1,5 @@
+using UserMgmtService.Domain.Services.Implementations;
+using UserMgmtService.Domain.Services.Interfaces;
 using UserMgmtService.Repository.Repositories.Implementations;
 using UserMgmtService.Repository.Repositories.Interfaces;
 
@@ -9,9 +11,11 @@ public static class ServiceCollectionExtensions
     {
         // Register generic repository and service
         services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
-        // services.AddScoped(typeof(IGenericService<>), typeof(GenericService<>));
+        services.AddScoped(typeof(IGenericService<>), typeof(GenericService<>));
 
         // Register custom repository and service
+        services.AddScoped<IUserRepository, UserRepository>();
+        services.AddScoped<IUserService, UserService>();
 
         return services;
     }
